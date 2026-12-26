@@ -1,1 +1,251 @@
+# 🐍 Day 04: Python Data Structures
 
+## 📌 Python for Data Engineering
+
+### Lists | Tuples | Sets | Dictionaries
+
+**Author:** Deepan Saravanan
+**Level:** Beginner
+**Topic:** Python Data Structures
+**Previous:** Day 03, Python Loops
+
+---
+
+## 🎯 Learning Objectives
+
+By the end of this lesson, you will understand:
+
+- What data structures are and why they matter
+- Lists: creating, indexing, slicing, methods and copying
+- Tuples: immutability, unpacking and where to use them
+- Sets: uniqueness, set operations and fast lookup
+- Dictionaries: key-value pairs, safe access and nesting
+- Mutable vs immutable and hashable objects
+- How to choose the right structure
+- How these structures are used in Data Engineering
+
+---
+
+## 📑 Table of Contents
+
+1. [Overview](#1-overview)
+2. [Python Lists](#2-python-lists)
+3. [Python Tuples](#3-python-tuples)
+4. [Python Sets](#4-python-sets)
+5. [Python Dictionaries](#5-python-dictionaries)
+6. [Comparison of Data Structures](#6-comparison-of-data-structures)
+7. [Nested Structures: Rows and Tables](#7-nested-structures-rows-and-tables)
+8. [Data Structures in Data Engineering](#8-data-structures-in-data-engineering)
+9. [Common Mistakes](#9-common-mistakes)
+10. [Interview Questions](#10-interview-questions)
+11. [Practice Tasks](#11-practice-tasks)
+12. [Quick Revision](#12-quick-revision)
+
+---
+
+## 1. Overview
+
+A **data structure** is a way of storing and organising data so it can be used efficiently. Python has four important built-in collections:
+
+| Structure | Description | Example |
+|---|---|---|
+| **List** | Ordered, changeable collection | `[10, 20, 30]` |
+| **Tuple** | Ordered, unchangeable collection | `(10, 20, 30)` |
+| **Set** | Unordered collection of unique values | `{10, 20, 30}` |
+| **Dictionary** | Key-value pairs | `{"id": 101, "name": "Asha"}` |
+
+These structures are the base of data processing, ETL pipelines and data engineering work:
+
+- A **row** from a database or an API is usually a **dictionary**.
+- A **table** is usually a **list of dictionaries**.
+- A set of **unique IDs** is a **set**.
+- A fixed **configuration** is often a **tuple**.
+
+> **Mutable** means the object can be changed after creation (list, set, dictionary). **Immutable** means it cannot (tuple, string, int).
+
+---
+
+## 2. Python Lists
+
+A **list** stores multiple values in a single variable. It is **ordered**, **changeable** and allows **duplicates**.
+
+### Syntax
+
+```python
+numbers = [10, 20, 30, 40, 50]
+mixed = [1, "Asha", 3.5, True]
+empty = []
+```
+
+### Accessing elements (indexing)
+
+Index starts at `0`. A negative index counts from the end.
+
+```python
+numbers = [10, 20, 30, 40, 50]
+
+print(numbers[0])
+print(numbers[-1])
+print(len(numbers))
+```
+
+**Output**
+
+```
+10
+50
+5
+```
+
+```
+ 10   20   30   40   50
+  0    1    2    3    4
+ -5   -4   -3   -2   -1
+```
+
+### Slicing
+
+Syntax: `list[start:stop:step]`. The `stop` index is **not** included.
+
+```python
+numbers = [10, 20, 30, 40, 50]
+
+print(numbers[1:4])
+print(numbers[:3])
+print(numbers[2:])
+print(numbers[::2])
+print(numbers[::-1])
+```
+
+**Output**
+
+```
+[20, 30, 40]
+[10, 20, 30]
+[30, 40, 50]
+[10, 30, 50]
+[50, 40, 30, 20, 10]
+```
+
+### Basic operations
+
+```python
+numbers = [10, 20, 30]
+
+numbers.append(40)
+numbers.insert(1, 15)
+numbers.remove(20)
+numbers[0] = 100
+
+print(numbers)
+```
+
+**Output**
+
+```
+[100, 15, 30, 40]
+```
+
+**Trace table**
+
+| Step | Statement | `numbers` after |
+|---|---|---|
+| 1 | start | `[10, 20, 30]` |
+| 2 | `append(40)` | `[10, 20, 30, 40]` |
+| 3 | `insert(1, 15)` | `[10, 15, 20, 30, 40]` |
+| 4 | `remove(20)` | `[10, 15, 30, 40]` |
+| 5 | `numbers[0] = 100` | `[100, 15, 30, 40]` |
+
+### Important list methods
+
+| Method | Description |
+|---|---|
+| `append(x)` | Adds one element at the end |
+| `extend(iterable)` | Adds multiple elements at the end |
+| `insert(i, x)` | Inserts `x` at position `i` |
+| `remove(x)` | Removes the first matching value (error if absent) |
+| `pop()` | Removes and returns the last element (`pop(i)` removes at index `i`) |
+| `sort()` | Sorts the list in place |
+| `reverse()` | Reverses the list in place |
+| `count(x)` | Counts occurrences of `x` |
+| `index(x)` | Returns the position of the first `x` |
+| `copy()` | Returns a separate copy |
+| `clear()` | Removes all elements |
+
+```python
+items = [3, 1, 2]
+
+items.extend([5, 4])
+print(items)
+
+last = items.pop()
+print(last, items)
+
+items.sort()
+print(items)
+
+items.sort(reverse=True)
+print(items)
+
+items.reverse()
+print(items)
+
+print(items.count(2), items.index(5))
+```
+
+**Output**
+
+```
+[3, 1, 2, 5, 4]
+4 [3, 1, 2, 5]
+[1, 2, 3, 5]
+[5, 3, 2, 1]
+[1, 2, 3, 5]
+1 3
+```
+
+### sort() vs sorted()
+
+`sort()` changes the list and returns `None`. `sorted()` returns a **new** sorted list and leaves the original unchanged.
+
+```python
+scores = [70, 90, 80]
+
+print(sorted(scores))
+print(scores)
+
+result = scores.sort()
+print(result)
+print(scores)
+```
+
+**Output**
+
+```
+[70, 80, 90]
+[70, 90, 80]
+None
+[70, 80, 90]
+```
+
+### Useful built-in functions
+
+```python
+numbers = [10, 20, 30]
+
+print(len(numbers))
+print(sum(numbers))
+print(min(numbers))
+print(max(numbers))
+print(20 in numbers)
+```
+
+**Output**
+
+```
+3
+60
+10
+30
+True
+```
