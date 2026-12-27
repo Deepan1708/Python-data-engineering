@@ -295,5 +295,457 @@ print(c)
 
 ---
 
+## 3. Python Tuples
+
+A **tuple** stores multiple values like a list, but it **cannot be changed** after creation. It is **ordered** and allows **duplicates**.
+
+### Syntax
+
+```python
+numbers = (10, 20, 30, 40)
+```
+
+### A single-element tuple needs a comma
+
+```python
+single = (5,)
+not_a_tuple = (5)
+
+print(type(single), type(not_a_tuple))
+```
+
+**Output**
+
+```
+<class 'tuple'> <class 'int'>
+```
+
+### Accessing elements
+
+```python
+numbers = (10, 20, 30, 40)
+
+print(numbers[0])
+print(numbers[-1])
+print(numbers[1:3])
+```
+
+**Output**
+
+```
+10
+40
+(20, 30)
+```
+
+### Tuple methods
+
+A tuple has only two methods, because it cannot be changed.
+
+```python
+numbers = (10, 20, 20, 30)
+
+print(numbers.count(20))
+print(numbers.index(30))
+```
+
+**Output**
+
+```
+2
+3
+```
+
+### Immutability
+
+```python
+point = (10, 20)
+
+try:
+    point[0] = 99
+except TypeError as error:
+    print("Error:", error)
+```
+
+**Output**
+
+```
+Error: 'tuple' object does not support item assignment
+```
+
+### Unpacking
+
+Assign each value of a tuple to its own variable.
+
+```python
+database_config = ("localhost", 5432, "postgres")
+
+host, port, database = database_config
+
+print(host)
+print(port)
+print(database)
+```
+
+**Output**
+
+```
+localhost
+5432
+postgres
+```
+
+Unpacking also gives a clean swap:
+
+```python
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+```
+
+**Output**
+
+```
+2 1
+```
+
+### Important characteristics
+
+- Ordered
+- Allows duplicate values
+- Supports indexing and slicing
+- **Immutable**
+- Hashable (if its contents are immutable), so it can be a dictionary key or a set member
+
+```python
+locations = {(13.08, 80.27): "Chennai"}
+print(locations[(13.08, 80.27)])
+```
+
+### List vs tuple
+
+| | List | Tuple |
+|---|---|---|
+| Syntax | `[1, 2]` | `(1, 2)` |
+| Mutable | Yes | No |
+| Methods | Many | `count`, `index` only |
+| Dictionary key | No | Yes |
+| Use for | Data that changes | Fixed data, such as configuration or coordinates |
+
+---
+
+## 4. Python Sets
+
+A **set** stores **unique** elements. It is **unordered**, so it has no index, and it is **mutable**.
+
+### Syntax
+
+```python
+numbers = {10, 20, 30, 40}
+from_list = set([1, 2, 2, 3])
+```
+
+### An empty set needs `set()`
+
+`{}` creates an empty **dictionary**, not a set.
+
+```python
+print(type({}))
+print(type(set()))
+```
+
+**Output**
+
+```
+<class 'dict'>
+<class 'set'>
+```
+
+### Removing duplicates
+
+```python
+numbers = [10, 20, 20, 30, 30, 40]
+
+unique_numbers = set(numbers)
+
+print(sorted(unique_numbers))
+```
+
+**Output**
+
+```
+[10, 20, 30, 40]
+```
+
+> The order of a set is not fixed, which is why `sorted()` is used for a predictable display.
+
+### Set operations
+
+```python
+a = {10, 20, 30}
+b = {30, 40, 50}
+
+print(sorted(a.union(b)))
+print(sorted(a.intersection(b)))
+print(sorted(a.difference(b)))
+print(sorted(a.symmetric_difference(b)))
+```
+
+**Output**
+
+```
+[10, 20, 30, 40, 50]
+[30]
+[10, 20]
+[10, 20, 40, 50]
+```
+
+| Operation | Method | Operator | Meaning |
+|---|---|---|---|
+| Union | `a.union(b)` | `a \| b` | All elements from both |
+| Intersection | `a.intersection(b)` | `a & b` | Elements in both |
+| Difference | `a.difference(b)` | `a - b` | In `a` but not in `b` |
+| Symmetric difference | `a.symmetric_difference(b)` | `a ^ b` | In either, but not both |
+
+```python
+a = {10, 20, 30}
+b = {30, 40, 50}
+
+print(sorted(a | b))
+print(sorted(a & b))
+print(sorted(a - b))
+print(sorted(a ^ b))
+print({10, 20}.issubset(a))
+```
+
+**Output**
+
+```
+[10, 20, 30, 40, 50]
+[30]
+[10, 20]
+[10, 20, 40, 50]
+True
+```
+
+### Important set methods
+
+| Method | Description |
+|---|---|
+| `add(x)` | Adds one element |
+| `update(iterable)` | Adds multiple elements |
+| `remove(x)` | Removes `x`; raises `KeyError` if absent |
+| `discard(x)` | Removes `x` if present; no error if absent |
+| `pop()` | Removes and returns an arbitrary element |
+| `clear()` | Removes all elements |
+| `union()` / `intersection()` / `difference()` | Set operations |
+| `issubset()` / `issuperset()` | Subset and superset checks |
+
+```python
+s = {1, 2}
+
+s.add(3)
+s.update([4, 5])
+s.discard(99)
+s.remove(1)
+
+print(sorted(s))
+
+try:
+    s.remove(99)
+except KeyError:
+    print("remove() raised KeyError")
+```
+
+**Output**
+
+```
+[2, 3, 4, 5]
+remove() raised KeyError
+```
+
+### Set elements must be immutable
+
+```python
+try:
+    bad_set = {[1, 2], [3, 4]}
+except TypeError as error:
+    print("Error:", error)
+```
+
+**Output**
+
+```
+Error: unhashable type: 'list'
+```
+
+### Fast membership check
+
+`x in my_set` uses hashing and is very fast on average, even for millions of items. `x in my_list` scans the list item by item.
+
+---
+
+## 5. Python Dictionaries
+
+A **dictionary** stores data as **key-value pairs**. Keys must be **unique** and **immutable**. Values can be anything. Dictionaries are mutable and keep **insertion order** (Python 3.7+).
+
+### Syntax
+
+```python
+employee = {
+    "id": 101,
+    "name": "Deepan",
+    "department": "Data Engineering"
+}
+```
+
+### Accessing values
+
+```python
+print(employee["name"])
+print(employee.get("department"))
+print(employee.get("email"))
+print(employee.get("email", "not provided"))
+```
+
+**Output**
+
+```
+Deepan
+Data Engineering
+None
+not provided
+```
+
+### `[]` vs `get()`
+
+Using `[]` on a missing key raises a `KeyError`. `get()` returns `None` or a default value.
+
+```python
+employee = {"id": 101, "name": "Deepan"}
+
+try:
+    print(employee["email"])
+except KeyError as error:
+    print("Missing key:", error)
+```
+
+**Output**
+
+```
+Missing key: 'email'
+```
+
+### Dictionary operations
+
+```python
+employee = {"id": 101, "name": "Deepan"}
+
+employee["salary"] = 50000
+employee["name"] = "Deepan S"
+removed = employee.pop("salary")
+
+print(removed)
+print(employee)
+
+employee.update({"department": "Data Engineering", "city": "Chennai"})
+print(employee)
+```
+
+**Output**
+
+```
+50000
+{'id': 101, 'name': 'Deepan S'}
+{'id': 101, 'name': 'Deepan S', 'department': 'Data Engineering', 'city': 'Chennai'}
+```
+
+### Important dictionary methods
+
+| Method | Description |
+|---|---|
+| `keys()` | Returns all keys |
+| `values()` | Returns all values |
+| `items()` | Returns key-value pairs |
+| `get(key, default)` | Retrieves a value safely |
+| `update(other)` | Adds or updates entries |
+| `pop(key)` | Removes a key and returns its value |
+| `setdefault(key, default)` | Returns the value, adding the key with `default` if missing |
+| `copy()` | Returns a shallow copy |
+| `clear()` | Removes everything |
+
+### Checking and looping
+
+`in` checks **keys**, not values.
+
+```python
+row = {"id": 1, "name": "Asha", "city": "Chennai"}
+
+print("name" in row)
+print("Asha" in row)
+print("Asha" in row.values())
+
+for key, value in row.items():
+    print(key, "->", value)
+```
+
+**Output**
+
+```
+True
+False
+True
+id -> 1
+name -> Asha
+city -> Chennai
+```
+
+### Duplicate keys
+
+If a key is repeated, the last value wins.
+
+```python
+print({"a": 1, "a": 2})
+```
+
+**Output**
+
+```
+{'a': 2}
+```
+
+### Nested dictionary
+
+```python
+employees = {
+    101: {"name": "Asha", "dept": "IT"},
+    102: {"name": "Ravi", "dept": "Finance"},
+}
+
+print(employees[101]["name"])
+
+employees[102]["dept"] = "Analytics"
+print(employees[102])
+```
+
+**Output**
+
+```
+Asha
+{'name': 'Ravi', 'dept': 'Analytics'}
+```
+
+### Dictionary comprehension
+
+```python
+squares = {n: n * n for n in range(1, 4)}
+print(squares)
+```
+
+**Output**
+
+```
+{1: 1, 2: 4, 3: 9}
+```
 
 
