@@ -249,3 +249,51 @@ print(20 in numbers)
 30
 True
 ```
+
+### List comprehension (short way to build lists)
+
+```python
+squares = [n * n for n in range(1, 6)]
+print(squares)
+
+evens = [n for n in range(1, 11) if n % 2 == 0]
+print(evens)
+```
+
+**Output**
+
+```
+[1, 4, 9, 16, 25]
+[2, 4, 6, 8, 10]
+```
+
+### The copy trap
+
+Assigning a list does **not** copy it. Both names point to the same list.
+
+```python
+a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)
+
+c = a.copy()
+c.append(5)
+print(a)
+print(c)
+```
+
+**Output**
+
+```
+[1, 2, 3, 4]
+[1, 2, 3, 4]
+[1, 2, 3, 4, 5]
+```
+
+> `copy()` makes a **shallow** copy. If the list contains other lists or dictionaries, those inner objects are still shared. Use `copy.deepcopy()` for a fully independent copy.
+
+---
+
+
+
