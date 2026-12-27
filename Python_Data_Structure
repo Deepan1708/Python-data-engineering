@@ -747,5 +747,168 @@ print(squares)
 ```
 {1: 1, 2: 4, 3: 9}
 ```
+### Merging dictionaries
+
+```python
+a = {"x": 1, "y": 2}
+b = {"y": 20, "z": 30}
+
+print({**a, **b})
+print(a | b)
+```
+
+**Output**
+
+```
+{'x': 1, 'y': 20, 'z': 30}
+{'x': 1, 'y': 20, 'z': 30}
+```
+
+If both dictionaries have the same key, the value from the second one wins. The `|` operator needs Python 3.9 or newer.
+
+---
+
+## 6. Comparison of Data Structures
+
+| Feature | List | Tuple | Set | Dictionary |
+|---|---|---|---|---|
+| Syntax | `[]` | `()` | `{}` | `{key: value}` |
+| Ordered | Yes | Yes | No | Yes (insertion order, 3.7+) |
+| Mutable | Yes | No | Yes | Yes |
+| Duplicates | Yes | Yes | No | Keys: No, values: Yes |
+| Indexing | By position | By position | No | By key |
+| Can be a dictionary key or set member | No | Yes | No | No |
+| `in` lookup speed | Slow (scans) | Slow (scans) | Fast (hash) | Fast on keys (hash) |
+| Primary use | Collections of items | Fixed data | Unique values | Structured records |
+
+### Which one should I use?
+
+| I need to... | Use |
+|---|---|
+| Store items in order and change them | List |
+| Store fixed values that must not change | Tuple |
+| Remove duplicates or check membership quickly | Set |
+| Compare two groups of IDs | Set |
+| Store a record with named fields | Dictionary |
+| Look up a value by a key | Dictionary |
+
+---
+
+## 7. Nested Structures: Rows and Tables
+
+Structures can contain other structures. The most important pattern in data engineering is a **list of dictionaries**.
+
+```python
+rows = [
+    {"id": 1, "name": "Asha", "salary": 40000},
+    {"id": 2, "name": "Ravi", "salary": 55000},
+    {"id": 3, "name": "Meena", "salary": 62000},
+]
+
+print(rows[0])
+print(rows[1]["name"])
+print(len(rows))
+```
+
+**Output**
+
+```
+{'id': 1, 'name': 'Asha', 'salary': 40000}
+Ravi
+3
+```
+
+| Table concept | Python equivalent |
+|---|---|
+| A row | A dictionary |
+| A column name | A dictionary key |
+| A column value | A dictionary value |
+| The whole table | A list of dictionaries |
+
+This is exactly the shape you get from a JSON API response, and what libraries such as `pandas` turn into a DataFrame.
+
+---
+
+## 8. Data Structures in Data Engineering
+
+### 1. Processing a table of rows (list + dictionary)
+
+```python
+rows = [
+    {"id": 1, "name": "Asha", "salary": 40000},
+    {"id": 2, "name": "Ravi", "salary": 55000},
+    {"id": 3, "name": "Meena", "salary": 62000},
+]
+
+total = 0
+for row in rows:
+    total += row["salary"]
+
+high_earners = [row["name"] for row in rows if row["salary"] > 50000]
+
+print("Total:", total)
+print("High earners:", high_earners)
+```
+
+**Output**
+
+```
+Total: 157000
+High earners: ['Ravi', 'Meena']
+```
+
+### 2. Fixed configuration (tuple)
+
+```python
+db_config = ("localhost", 5432, "postgres")
+host, port, database = db_config
+print(f"Connecting to {database} at {host}:{port}")
+```
+
+**Output**
+
+```
+Connecting to postgres at localhost:5432
+```
+
+### 3. Unique customer IDs (set)
+
+```python
+customer_ids = [101, 102, 101, 103, 102, 104]
+
+unique_ids = set(customer_ids)
+
+print("Total records:", len(customer_ids))
+print("Unique customers:", len(unique_ids))
+```
+
+**Output**
+
+```
+Total records: 6
+Unique customers: 4
+```
+
+### 4. Finding missing records between source and target (set difference)
+
+A very common data quality check: which IDs exist in the source but never reached the target?
+
+```python
+source_ids = {1, 2, 3, 4, 5}
+target_ids = {1, 2, 4}
+
+missing_in_target = source_ids - target_ids
+extra_in_target = target_ids - source_ids
+
+print("Missing in target:", sorted(missing_in_target))
+print("Extra in target:", sorted(extra_in_target))
+```
+
+**Output**
+
+```
+Missing in target: [3, 5]
+Extra in target: []
+```
 
 
