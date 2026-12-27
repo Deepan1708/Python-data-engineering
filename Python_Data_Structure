@@ -1146,5 +1146,33 @@ None
 [1, 2, 3]
 True False
 ```
+</details>
+
+---
+
+## 12. Quick Revision
+
+| Structure | Syntax | Ordered | Mutable | Duplicates | Remember |
+|---|---|---|---|---|---|
+| List | `[]` | Yes | Yes | Yes | Index and slice; `b = a` does not copy |
+| Tuple | `()` | Yes | No | Yes | One item needs a comma: `(5,)` |
+| Set | `{1, 2}` | No | Yes | No | Empty set is `set()`; fast `in` |
+| Dictionary | `{k: v}` | Yes | Yes | Keys: No | `get()` is safe; `in` checks keys |
+
+**Key rules**
+
+- Row = dictionary. Table = list of dictionaries.
+- Unique values or fast lookup: set.
+- Fixed values: tuple.
+- `sort()` returns `None`; `sorted()` returns a new list.
+- Set operations: `|` union, `&` intersection, `-` difference, `^` symmetric difference.
+- Only hashable (immutable) objects can be dictionary keys or set members.
+
+---
+
+## 🔗 Navigation
+
+- **Previous:** Day 03, Python Loops
+- **Next:** Day 05 (coming soon)
 
 
