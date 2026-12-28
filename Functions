@@ -1,1 +1,64 @@
+Python Functions
+
+A function is a named block of code that does one job. Write it once, call it many times.
+
+## Contents
+1. [Define and call](#1-define-and-call)
+2. [Parameters and arguments](#2-parameters-and-arguments)
+3. [print vs return](#3-print-vs-return)
+4. [Default parameters](#4-default-parameters)
+5. [*args and **kwargs](#5-args-and-kwargs)
+6. [Scope](#6-scope)
+7. [Lambda](#7-lambda)
+8. [Data engineering example](#8-data-engineering-example)
+9. [Interview questions](#9-interview-questions)
+10. [Practice](#10-practice)
+
+## 1. Define and call
+
+```python
+def greet():                    # def, name, brackets, colon
+    print("Welcome to Python")  # indented body
+
+greet()                         # nothing runs until this call
+```
+
+## 2. Parameters and arguments
+
+A **parameter** is the name in the definition. An **argument** is the value you pass in.
+
+```python
+def order_total(price, quantity):   # parameters
+    return price * quantity
+
+print(order_total(120, 3))              # positional: order matters
+print(order_total(quantity=3, price=120))  # keyword: order doesn't matter
+```
+
+## 3. print vs return
+
+`print` only shows a value. `return` hands it back to the caller and ends the function.
+
+```python
+def add_print(a, b):
+    print(a + b)
+
+def add_return(a, b):
+    return a + b
+
+x = add_print(10, 20)    # shows 30
+print(x)                 # None, because nothing was returned
+y = add_return(10, 20)
+print(y * 2)             # 60
+```
+
+Returning several values gives back a tuple:
+
+```python
+def min_max(numbers):
+    return min(numbers), max(numbers)
+
+low, high = min_max([450, 1299, 799])
+print(low, high)         # 450 1299
+```
 
