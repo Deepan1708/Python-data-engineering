@@ -129,3 +129,31 @@ def bonus(salary):
 print(bonus(50000))      # 5000.0
 # print(amount)          # NameError
 ```
+
+## 7. Lambda
+
+A one-expression function without a `def`. Handy as a sort key.
+
+```python
+orders = [("A", 799), ("B", 450), ("C", 1299)]
+print(sorted(orders, key=lambda order: order[1]))
+# [('B', 450), ('A', 799), ('C', 1299)]
+```
+
+## 8. Data engineering example
+
+Raw files often have blank or broken values. One small function handles it for every row.
+
+```python
+def clean_amount(value):
+    """Return the amount as a float, or None if it can't be read."""
+    try:
+        return float(value)
+    except ValueError:
+        return None
+
+raw_amounts = ["450.00", "", "abc", " 799 "]
+print([clean_amount(v) for v in raw_amounts])
+# [450.0, None, None, 799.0]
+```
+
