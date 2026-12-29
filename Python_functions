@@ -63,3 +63,69 @@ low, high = min_max([450, 1299, 799])
 print(low, high)         # 450 1299
 ```
 
+## 4. Default parameters
+
+```python
+def greet(name="Deepan"):
+    print(f"Hello {name}")
+
+greet()          # Hello Deepan
+greet("Arun")    # Hello Arun
+```
+
+Parameters with defaults go after the ones without.
+
+**Gotcha:** a default list is created once and shared between calls.
+
+```python
+def add_bad(item, items=[]):
+    items.append(item)
+    return items
+
+print(add_bad("a"))   # ['a']
+print(add_bad("b"))   # ['a', 'b']
+
+def add_good(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items
+
+print(add_good("a"))  # ['a']
+print(add_good("b"))  # ['b']
+```
+
+## 5. *args and **kwargs
+
+`*args` collects extra positional arguments into a tuple. `**kwargs` collects extra keyword arguments into a dictionary.
+
+```python
+def total(*args):
+    result = 0
+    for number in args:
+        result += number
+    return result
+
+print(total(10, 20, 30))   # 60
+
+def show(**kwargs):
+    for key, value in kwargs.items():   # .items() gives key and value together
+        print(f"{key}: {value}")
+
+show(order_id=1001, status="delivered")
+```
+
+## 6. Scope
+
+A variable created inside a function exists only inside it.
+
+```python
+rate = 10                # global
+
+def bonus(salary):
+    amount = salary * rate / 100   # amount is local
+    return amount
+
+print(bonus(50000))      # 5000.0
+# print(amount)          # NameError
+```
