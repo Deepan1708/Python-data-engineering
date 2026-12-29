@@ -156,4 +156,20 @@ raw_amounts = ["450.00", "", "abc", " 799 "]
 print([clean_amount(v) for v in raw_amounts])
 # [450.0, None, None, 799.0]
 ```
+## 9. Interview questions
 
+| Question | Short answer |
+|---|---|
+| Parameter vs argument? | Name in the definition vs value passed in the call |
+| print vs return? | Shows a value vs gives it back and exits |
+| What does a function return without `return`? | `None` |
+| `*args` vs `**kwargs`? | Tuple of positional vs dict of keyword arguments |
+| Why avoid `items=[]`? | The same list is reused across calls |
+| Local vs global? | Inside one function vs defined at module level |
+
+## 10. Practice
+
+- [ ] Write `is_even(n)` that returns `True` or `False`.
+- [ ] Write `count_vowels(text)` using a loop.
+- [ ] Write `order_summary(*amounts)` that returns the count and total.
+- [ ] Write `valid_orders(rows)` that keeps rows with a readable amount.
