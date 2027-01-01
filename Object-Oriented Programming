@@ -139,4 +139,30 @@ Welcome to Python OOP
 3. `display()` is an instance method.
 4. `emp1.display()` calls the method.
 
+### Multiple Objects
+
+```python
+class Employee:
+
+    def __init__(self, name):
+        self.name = name
+
+
+emp1 = Employee("Deepan")
+emp2 = Employee("Arun")
+
+print(emp1.name)
+print(emp2.name)
+```
+
+### Output
+
+```text
+Deepan
+Arun
+```
+
+Both objects belong to the same class but maintain separate instance data.
+
+---
 
