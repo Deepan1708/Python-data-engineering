@@ -106,4 +106,37 @@ class Employee:
 A class defines a structure that objects can use.
 
 ---
+# 3. What Is an Object?
+
+An object is an instance of a class.
+
+A single class can create multiple objects.
+
+### Example
+
+```python
+class Employee:
+
+    def display(self):
+        print("Welcome to Python OOP")
+
+
+emp1 = Employee()
+
+emp1.display()
+```
+
+### Output
+
+```text
+Welcome to Python OOP
+```
+
+### Explanation
+
+1. `Employee` is the class.
+2. `emp1` references an object created from the class.
+3. `display()` is an instance method.
+4. `emp1.display()` calls the method.
+
 
