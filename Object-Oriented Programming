@@ -1,1 +1,77 @@
+Python Classes and Objects | Object-Oriented Programming (OOP)
 
+### Python for Data Engineering
+
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
+![Topic](https://img.shields.io/badge/Topic-Object--Oriented%20Programming-green)
+![Level](https://img.shields.io/badge/Level-Beginner%20to%20Intermediate-orange)
+![Focus](https://img.shields.io/badge/Focus-Data%20Engineering-purple)
+
+---
+
+## 📌 Table of Contents
+
+1. Introduction to Object-Oriented Programming
+2. What Is a Class?
+3. What Is an Object?
+4. Understanding the `__init__()` Constructor
+5. Understanding the `self` Keyword
+6. Instance Variables
+7. Class Variables
+8. Instance Methods
+9. Class Methods
+10. Static Methods
+11. Types of Constructors
+12. The Four Pillars of OOP
+13. Inheritance
+14. Encapsulation
+15. Polymorphism
+16. Abstraction
+17. Method Overriding
+18. The `super()` Function
+19. Special Methods
+20. Composition
+21. Real-World Data Engineering Example
+22. Common Mistakes
+23. Best Practices
+24. Interview Questions
+25. Practice Exercises
+26. Key Takeaways
+
+---
+
+# 1. Introduction to Object-Oriented Programming
+
+Object-Oriented Programming (OOP) is a programming approach that organizes code using classes and objects.
+
+Instead of writing everything as separate variables and functions, OOP allows us to group related data and functionality together.
+
+### Why Use OOP?
+
+- Improves code organization
+- Encourages code reusability
+- Makes large applications easier to maintain
+- Reduces repetitive code
+- Supports modular application design
+- Helps organize Data Engineering pipelines
+
+### Real-World Example
+
+Consider an employee management system.
+
+Every employee has:
+
+- Employee ID
+- Name
+- Department
+- Salary
+
+Every employee can perform actions such as:
+
+- Displaying information
+- Updating salary
+- Calculating annual salary
+
+Instead of creating separate variables and functions for every employee, we can create one class and multiple objects.
+
+---
