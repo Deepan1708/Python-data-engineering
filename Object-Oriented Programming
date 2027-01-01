@@ -75,3 +75,35 @@ Every employee can perform actions such as:
 Instead of creating separate variables and functions for every employee, we can create one class and multiple objects.
 
 ---
+2. What Is a Class?
+
+A class is a blueprint used to create objects.
+
+It defines the attributes and methods that its objects can have.
+
+### Syntax
+
+```python
+class ClassName:
+    # Attributes and methods
+    pass
+```
+
+### Example
+
+```python
+class Employee:
+    company = "Microsoft"
+```
+
+### Explanation
+
+- `class` is the Python keyword used to define a class.
+- `Employee` is the class name.
+- `company` is a class variable.
+- `"Microsoft"` is the value assigned to that variable.
+
+A class defines a structure that objects can use.
+
+---
+
